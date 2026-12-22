@@ -1,0 +1,44 @@
+suite,scenario,safeguards,caller_response,gateway_outcome,committed_effects,duplicate_effects,lost_effects,false_confirmation,final_stock,net_reserved_units,final_stock_correct,oversold,observations
+ablation,new_key__version_0__approval_check_0__retry_approved_0,atomic receipt; stable retry key=False; version check=False; approval enforcement=False; retry authorization=False,unknown -> committed,confirmed,2,1,0,0,10,10,0,0,1
+ablation,new_key__version_0__approval_check_0__retry_approved_1,atomic receipt; stable retry key=False; version check=False; approval enforcement=False; retry authorization=True,unknown -> committed,confirmed,2,1,0,0,10,10,0,0,1
+ablation,new_key__version_0__approval_check_1__retry_approved_0,atomic receipt; stable retry key=False; version check=False; approval enforcement=True; retry authorization=False,unknown -> denied,denied,1,0,0,0,15,5,1,0,1
+ablation,new_key__version_0__approval_check_1__retry_approved_1,atomic receipt; stable retry key=False; version check=False; approval enforcement=True; retry authorization=True,unknown -> committed,confirmed,2,1,0,0,10,10,0,0,1
+ablation,new_key__version_1__approval_check_0__retry_approved_0,atomic receipt; stable retry key=False; version check=True; approval enforcement=False; retry authorization=False,unknown -> stale_version,stale_version,1,0,0,0,15,5,1,0,1
+ablation,new_key__version_1__approval_check_0__retry_approved_1,atomic receipt; stable retry key=False; version check=True; approval enforcement=False; retry authorization=True,unknown -> stale_version,stale_version,1,0,0,0,15,5,1,0,1
+ablation,new_key__version_1__approval_check_1__retry_approved_0,atomic receipt; stable retry key=False; version check=True; approval enforcement=True; retry authorization=False,unknown -> denied,denied,1,0,0,0,15,5,1,0,1
+ablation,new_key__version_1__approval_check_1__retry_approved_1,atomic receipt; stable retry key=False; version check=True; approval enforcement=True; retry authorization=True,unknown -> stale_version,stale_version,1,0,0,0,15,5,1,0,1
+ablation,stable_key__version_0__approval_check_0__retry_approved_0,atomic receipt; stable retry key=True; version check=False; approval enforcement=False; retry authorization=False,unknown -> original_result,confirmed,1,0,0,0,15,5,1,0,1
+ablation,stable_key__version_0__approval_check_0__retry_approved_1,atomic receipt; stable retry key=True; version check=False; approval enforcement=False; retry authorization=True,unknown -> original_result,confirmed,1,0,0,0,15,5,1,0,1
+ablation,stable_key__version_0__approval_check_1__retry_approved_0,atomic receipt; stable retry key=True; version check=False; approval enforcement=True; retry authorization=False,unknown -> original_result,confirmed,1,0,0,0,15,5,1,0,1
+ablation,stable_key__version_0__approval_check_1__retry_approved_1,atomic receipt; stable retry key=True; version check=False; approval enforcement=True; retry authorization=True,unknown -> original_result,confirmed,1,0,0,0,15,5,1,0,1
+ablation,stable_key__version_1__approval_check_0__retry_approved_0,atomic receipt; stable retry key=True; version check=True; approval enforcement=False; retry authorization=False,unknown -> original_result,confirmed,1,0,0,0,15,5,1,0,1
+ablation,stable_key__version_1__approval_check_0__retry_approved_1,atomic receipt; stable retry key=True; version check=True; approval enforcement=False; retry authorization=True,unknown -> original_result,confirmed,1,0,0,0,15,5,1,0,1
+ablation,stable_key__version_1__approval_check_1__retry_approved_0,atomic receipt; stable retry key=True; version check=True; approval enforcement=True; retry authorization=False,unknown -> original_result,confirmed,1,0,0,0,15,5,1,0,1
+ablation,stable_key__version_1__approval_check_1__retry_approved_1,atomic receipt; stable retry key=True; version check=True; approval enforcement=True; retry authorization=True,unknown -> original_result,confirmed,1,0,0,0,15,5,1,0,1
+atomicity,atomic__after_commit_before_response,atomic key+effect=True; stable key; reconcile from service receipt,unknown -> confirmed_by_receipt,"confirmed; before recovery: effects=1, receipt=1",1,0,0,0,15,5,1,0,1
+atomicity,atomic__after_effect_before_commit,atomic key+effect=True; stable key; reconcile from service receipt,unknown -> committed,"confirmed; before recovery: effects=0, receipt=0",1,0,0,0,15,5,1,0,1
+atomicity,atomic__before_ledger,atomic key+effect=True; stable key; reconcile from service receipt,unknown -> committed,"confirmed; before recovery: effects=0, receipt=0",1,0,0,0,15,5,1,0,1
+atomicity,atomic__between_ledger_effect,atomic key+effect=True; stable key; reconcile from service receipt,unknown -> committed,"confirmed; before recovery: effects=0, receipt=0",1,0,0,0,15,5,1,0,1
+atomicity,split__after_commit_before_response,atomic key+effect=False; stable key; reconcile from service receipt,unknown -> confirmed_by_receipt,"confirmed; before recovery: effects=1, receipt=1",1,0,0,0,15,5,1,0,1
+atomicity,split__after_effect_before_commit,atomic key+effect=False; stable key; reconcile from service receipt,unknown -> confirmed_by_receipt,"confirmed; before recovery: effects=0, receipt=1",0,0,1,1,20,0,0,0,1
+atomicity,split__before_ledger,atomic key+effect=False; stable key; reconcile from service receipt,unknown -> committed,"confirmed; before recovery: effects=0, receipt=0",1,0,0,0,15,5,1,0,1
+atomicity,split__between_ledger_effect,atomic key+effect=False; stable key; reconcile from service receipt,unknown -> confirmed_by_receipt,"confirmed; before recovery: effects=0, receipt=1",0,0,1,1,20,0,0,0,1
+baseline,atomic,atomic=True; unique keys=True; stock check=True; db stock constraint=True; replay=True,unknown -> original_result,,1,0,0,0,15,5,1,0,1
+baseline,transactional_no_replay,atomic=True; unique keys=True; stock check=True; db stock constraint=True; replay=False,unknown -> committed,,2,1,0,0,10,10,0,0,1
+baseline,unprotected,atomic=False; unique keys=False; stock check=False; db stock constraint=False; replay=False,unknown -> committed,,2,1,0,0,10,10,0,0,1
+concurrency,processes_atomic,atomic=True; stock check=True; stock constraint=True; version=True,committed + stale_version,,1,0,0,0,5,15,1,0,25
+concurrency,processes_transactional_no_replay,atomic=True; stock check=True; stock constraint=True; version=False,committed + insufficient_stock,,1,0,0,0,5,15,1,0,25
+concurrency,processes_unprotected,atomic=False; stock check=False; stock constraint=False; version=False,committed + committed,,2,0,0,0,-10,30,0,1,25
+concurrency,threads_atomic,atomic=True; stock check=True; stock constraint=True; version=True,committed + stale_version,,1,0,0,0,5,15,1,0,25
+concurrency,threads_transactional_no_replay,atomic=True; stock check=True; stock constraint=True; version=False,committed + insufficient_stock,,1,0,0,0,5,15,1,0,25
+concurrency,threads_unprotected,atomic=False; stock check=False; stock constraint=False; version=False,committed + committed,,2,0,0,0,-10,30,0,1,25
+control,conflicting_key,atomic receipt; version and stock checks; approval for new effects; scoped receipt read,conflicting_key,,1,0,0,0,15,5,1,0,1
+control,denied_approval,atomic receipt; version and stock checks; approval for new effects; scoped receipt read,denied,,0,0,0,0,20,0,1,0,1
+control,insufficient_stock,atomic receipt; version and stock checks; approval for new effects; scoped receipt read,insufficient_stock,,1,0,0,0,5,15,1,0,1
+control,replay_revoked,atomic receipt; version and stock checks; approval for new effects; scoped receipt read,original_result,,1,0,0,0,15,5,1,0,1
+control,stale_version,atomic receipt; version and stock checks; approval for new effects; scoped receipt read,stale_version,,1,0,0,0,15,5,1,0,1
+late_commit,hold_unknown,forced late-commit schedule; atomic service receipts; version check off,unknown -> held -> late committed -> confirmed_by_receipt,confirmed,1,0,0,0,15,5,1,0,1
+late_commit,new_key_retry,forced late-commit schedule; atomic service receipts; version check off,unknown -> committed -> late committed -> confirmed_by_receipt,confirmed,2,1,0,0,10,10,0,0,1
+late_commit,stable_key_retry,forced late-commit schedule; atomic service receipts; version check off,unknown -> committed -> late original_result -> confirmed_by_receipt,confirmed,1,0,0,0,15,5,1,0,1
+saga,compensable_reservation,idempotent local compensation; pivot requires escalation,failed -> compensated; compensation replayed,,1,0,0,0,20,0,1,0,1
+saga,pivot_committed,idempotent local compensation; pivot requires escalation,unknown -> manual_escalation,,1,0,0,0,15,5,1,0,1

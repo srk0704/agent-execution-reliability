@@ -1,0 +1,9 @@
+{
+  "seed": 20261221,
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "platform": "macOS-26.4.1-arm64-arm-64bit",
+  "scenario_rows": 187,
+  "latency_samples": 400,
+  "scope": "synthetic single-item SQLite contracts; no LLM or real network; no PostgreSQL; fault exceptions, hard process exits and synchronized concurrency"
+}

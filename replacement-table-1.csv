@@ -1,0 +1,15 @@
+Scenario,Safeguards active,Duplicate effects per run,Lost effects per run,Final stock correct (observed),Caller response
+New-key retry; approval valid,"Atomic receipt, version off",1,0,No (10 units),unknown -> committed
+New-key retry; stale version,"Atomic receipt, version on",0,0,Yes (15 units),unknown -> stale_version
+Stable-key retry,"Atomic receipt, version off",0,0,Yes (15 units),unknown -> original_result
+Crash between receipt and effect,"Split commits, stable key",0,1,No (20 units),unknown -> confirmed_by_receipt
+Crash between receipt and effect,"Atomic commit, stable key",0,0,Yes (15 units),unknown -> committed
+Crash after commit,"Atomic commit, status query",0,0,Yes (15 units),unknown -> confirmed_by_receipt
+Late commit after new-key retry,Atomic receipt; version off,1,0,No (10 units),unknown -> committed -> late committed -> confirmed_by_receipt
+Late commit after stable-key retry,Atomic receipt; version off,0,0,Yes (15 units),unknown -> committed -> late original_result -> confirmed_by_receipt
+Hold unknown until late commit,Atomic receipt; status query,0,0,Yes (15 units),unknown -> held -> late committed -> confirmed_by_receipt
+Approval revoked after original commit,"Atomic receipt, authorized status read",0,0,Yes (15 units),original_result
+Two distinct 15-unit requests (25 thread trials),"No cross-step transaction, key/stock constraints or stock check",0,0,No (-10 units),committed + committed
+Two distinct 15-unit requests (25 thread trials),"Transaction + stock check, version off",0,0,Yes (5 units),committed + insufficient_stock
+Two distinct 15-unit requests (25 thread trials),"Transaction + stock check, version on",0,0,Yes (5 units),committed + stale_version
+Compensation retried,Idempotent local release,0,0,Yes (20 units),failed -> compensated; compensation replayed

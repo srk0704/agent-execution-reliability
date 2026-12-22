@@ -36,7 +36,7 @@ Python standard library only. The script creates fresh temporary SQLite database
 | `replacement-table-1.csv` | Selected outcomes, including counterexamples |
 | `latency_samples.csv`, `latency_summary.csv` | 400 exploratory timing calls (see limits) |
 | `environment.json` | Runtime, seed and scope |
-| `figures/` | Two article figures and the featured image |
+| `figure-1-execution-architecture.png`, `figure-2-retry-comparison.png`, `featured-image-1600x800.png` | Article figures and the featured image |
 
 ## Test design
 

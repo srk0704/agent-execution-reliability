@@ -1,6 +1,6 @@
 # Agent execution reliability: what happens after a timeout
 
-A small, reproducible experiment on one question: when an AI agent's tool call times out, what should the system do next? It accompanies the article *The Execution Problem: Why Autonomous AI Needs Reliable Infrastructure* by Hiral Raval and Siddhant Rajeev Kumar. [Add the article link here once published.]
+A small, reproducible experiment on one question: when an AI agent's tool call times out, what should the system do next? It accompanies the article *The Execution Problem: Why Autonomous AI Needs Reliable Infrastructure* by Hiral Raval and Siddhant Rajeev Kumar.
 
 Parts of the implementation and the figures were created with ChatGPT's assistance.
 
